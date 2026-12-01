@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "source_repo": "https://github.com/gracebaik/pathwise-model",
+  "source_data": "street_segments.csv (synthetic, 300 rows)",
+  "model": "KMeans",
+  "n_clusters": 3,
+  "feature_order": [
+    "night_crimes_per_month",
+    "streetlights_per_100m",
+    "night_foot_traffic_per_hr",
+    "open_businesses_night",
+    "dist_to_subway_m"
+  ],
+  "scaler_mean": [
+    2.5757142857142856,
+    4.368095238095238,
+    118.6,
+    4.1571428571428575,
+    467.15714285714284
+  ],
+  "scaler_scale": [
+    2.3134659041783863,
+    1.949964881362932,
+    100.78507070092512,
+    3.5775851696722056,
+    258.3174294424236
+  ],
+  "centroids_scaled": [
+    [
+      -0.5851810804948518,
+      -0.30257624224597574,
+      -0.7902072731262164,
+      -0.8824787412208923,
+      0.529375687219657
+    ],
+    [
+      -0.30366490733958795,
+      0.8247294282420743,
+      0.977255686979943,
+      0.9876994186739217,
+      -0.8711108759648812
+    ],
+    [
+      1.8043428722016062,
+      -1.4477672213881256,
+      -0.9277167674710155,
+      -0.7846473875561318,
+      1.1463332450389647
+    ]
+  ],
+  "cluster_names": {
+    "0": "Quiet residential",
+    "1": "Busy & bright",
+    "2": "Dark & high-risk"
+  },
+  "decision_by_cluster": {
+    "0": "OK to route",
+    "1": "OK to route",
+    "2": "AVOID at night"
+  }
+}

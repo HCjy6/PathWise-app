@@ -1,24 +1,35 @@
 # PathWise — V1 deployed (app repo)
-**V1 data is synthetic. Demo only, not verified street-safety guidance.**
+The app uses **synthetic** street-segment data and shows demo-only patterns.
+Do not interpret the classification as actual route-safety advice.
 
-Model repo: https://github.com/gracebaik/pathwise-model
-Database table (PostgreSQL): `public.complaints`
+- Source fitting/evaluation model repo: https://github.com/gracebaik/pathwise-model
+- Data used for K-means: `street_segments.csv` (300 synthetic records)
+- Database sample table: PostgreSQL `public.complaints`
 
-## Stage A — required no-model commit
-This version contains no model training, inference, or evaluation files.
-It shows 1–3 rows and columns from `public.complaints`.
-
+## Run locally
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-# set DATABASE_URL in local .env (never commit .env)
+# create local .env with DATABASE_URL copied securely from Railway public connection URL
 python app.py
 ```
-Open http://localhost:8080 . Ensure the sample loads. If you see a DB error,
-verify Railway's table and connection value. Then commit and push this checkpoint.
+Open http://localhost:8080 and click **Classify simulated segment**.
+You should see a pattern name and demo decision. The database sample works only if
+`DATABASE_URL` points to Postgres with rows in `public.complaints`.
 
-## Railway
-Deploy this repository as a GitHub service inside the Railway project containing
-Postgres. Set `DATABASE_URL` to a reference to that service's `DATABASE_URL`.
-Generate a domain under Settings → Networking. The Dockerfile listens on `$PORT`.
+## Separation from model repo
+The app does not fit K-means, run train/test splits, generate the elbow plot,
+or load the 300-row dataset. It only reads `fitted_model.json`, normalizes five
+inputs, finds the closest centroid, and applies the model repo's decision rule.
+
+For a faithful artifact regenerate `fitted_model.json` in the model repo using
+`export_frozen_model.py` and copy it here. The included JSON was built from a
+deterministic reproduction of that repository's synthetic dataset.
+
+## Deploy on Railway
+1. Keep the team app and PostgreSQL services in the same Railway project.
+2. App service → Variables → reference `DATABASE_URL` from `Postgres.DATABASE_URL`
+   (only if your database service is actually named `Postgres`).
+3. Generate a public domain for the **app service**.
+4. Test the public page, database sample, and button-triggered classification.

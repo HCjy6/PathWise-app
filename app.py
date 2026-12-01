@@ -2,7 +2,8 @@
 No training code, centroids, or model imports belong in this checkpoint.
 """
 import os
-from flask import Flask, jsonify, render_template
+from flask import Flask, jsonify, render_template, request
+from prediction import classify_segment
 from dotenv import load_dotenv
 from psycopg2 import connect, sql
 
@@ -44,6 +45,21 @@ def sample():
     except Exception:
         app.logger.exception('Cannot read sample from complaints')
         return jsonify({'error':'Could not read sample. Verify DATABASE_URL and public.complaints.'}),503
+
+@app.post('/api/segment')
+def segment():
+    """Button invokes frozen centroid inference; no data fitting/evaluation here."""
+    body=request.get_json(silent=True)
+    if not isinstance(body,dict):
+        return jsonify({'error':'Please submit five numeric fields as JSON.'}),400
+    try:
+        result=classify_segment(body)
+        return jsonify(result)
+    except (ValueError,KeyError,TypeError) as exc:
+        return jsonify({'error':str(exc)}),400
+    except Exception:
+        app.logger.exception('Cannot classify segment')
+        return jsonify({'error':'Model configuration unavailable.'}),503
 
 if __name__=='__main__':
     app.run(host='0.0.0.0',port=int(os.getenv('PORT','8080')))
