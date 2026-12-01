@@ -2,7 +2,8 @@
 No training code, centroids, or model imports belong in this checkpoint.
 """
 import os
-from flask import Flask, jsonify, render_template, request
+from pathlib import Path
+from flask import Flask, jsonify, request, send_from_directory
 from prediction import classify_segment
 from dotenv import load_dotenv
 from psycopg2 import connect, sql
@@ -10,10 +11,16 @@ from psycopg2 import connect, sql
 load_dotenv()
 app = Flask(__name__)
 TABLE = 'complaints'
+DIST = Path(__file__).resolve().parent / 'frontend' / 'dist'
 
 @app.get('/')
 def index():
-    return render_template('index.html')
+    """Serve the Vite production build. Development UI is the Vite dev server."""
+    index_file = DIST / 'index.html'
+    if not index_file.is_file():
+        return ('Frontend build is missing. Use the Vite dev server, or run npm run build in frontend/.',
+                503, {'Content-Type': 'text/plain; charset=utf-8'})
+    return send_from_directory(DIST, 'index.html')
 
 @app.get('/health')
 def health():
@@ -60,6 +67,11 @@ def segment():
     except Exception:
         app.logger.exception('Cannot classify segment')
         return jsonify({'error':'Model configuration unavailable.'}),503
+
+@app.get('/<path:filename>')
+def frontend_asset(filename):
+    """Built JS/CSS from frontend/dist. Registered after /api so those routes stay exact."""
+    return send_from_directory(DIST, filename)
 
 if __name__=='__main__':
     app.run(host='0.0.0.0',port=int(os.getenv('PORT','8080')))

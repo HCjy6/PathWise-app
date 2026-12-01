@@ -1,0 +1,43 @@
+body {
+  font: 16px/1.5 system-ui, sans-serif;
+  max-width: 760px;
+  margin: 2.5rem auto;
+  padding: 0 18px;
+  color: #222;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 1rem;
+}
+td, th {
+  border: 1px solid #bbb;
+  padding: 0.5rem;
+  text-align: left;
+}
+th {
+  background: #eee;
+}
+label {
+  display: block;
+  margin: 0.7rem 0;
+}
+input {
+  max-width: 240px;
+  width: 100%;
+  padding: 0.3rem;
+  display: block;
+}
+button {
+  margin-top: 1rem;
+  padding: 0.6rem 1rem;
+}
+.small {
+  color: #555;
+  font-size: 0.9rem;
+}
+.result {
+  border: 1px solid #bbb;
+  padding: 1rem;
+  margin-top: 1rem;
+}

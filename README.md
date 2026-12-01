@@ -7,6 +7,9 @@ Do not interpret the classification as actual route-safety advice.
 - Database sample table: PostgreSQL `public.complaints`
 
 ## Run locally
+Use two terminals.
+
+Terminal 1 — backend:
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
@@ -14,7 +17,14 @@ python -m pip install -r requirements.txt
 # create local .env with DATABASE_URL copied securely from Railway public connection URL
 python app.py
 ```
-Open http://localhost:8080 and click **Classify simulated segment**.
+
+Terminal 2 — frontend:
+```bash
+cd frontend && npm install && npm run dev
+```
+
+Open the Vite URL (usually http://localhost:5173) and click **Classify simulated segment**.
+The dev server proxies `/api` to Flask on port 8080.
 You should see a pattern name and demo decision. The database sample works only if
 `DATABASE_URL` points to Postgres with rows in `public.complaints`.
 
