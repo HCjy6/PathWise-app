@@ -1,7 +1,8 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
+  "model_version": "v2-validation-guard",
   "source_repo": "https://github.com/gracebaik/pathwise-model",
-  "source_data": "street_segments.csv (synthetic, 300 rows)",
+  "source_data": "street_segments.csv (SYNTHETIC, 300 rows)",
   "model": "KMeans",
   "n_clusters": 3,
   "feature_order": [
@@ -57,5 +58,12 @@
     "0": "OK to route",
     "1": "OK to route",
     "2": "AVOID at night"
+  },
+  "validation": {
+    "type": "nearest_centroid_distance",
+    "training_quantile": 0.95,
+    "distance_threshold": 1.6268616038827184,
+    "units": "Euclidean distance in standardized five-feature space",
+    "meaning": "Unusual relative to simulated TRAINING data; NOT a safety confidence score"
   }
 }
