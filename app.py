@@ -7,9 +7,11 @@ from flask import Flask, jsonify, request, send_from_directory
 from prediction import classify_segment
 from dotenv import load_dotenv
 from psycopg2 import connect, sql
+from walking_routes import walking_routes_bp
 
 load_dotenv()
 app = Flask(__name__)
+app.register_blueprint(walking_routes_bp)
 TABLE = 'complaints'
 DIST = Path(__file__).resolve().parent / 'frontend' / 'dist'
 

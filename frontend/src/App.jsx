@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { rankDemoRoutes } from './routeLogic.js'
+import WalkingMap from './WalkingMap.jsx'
 
 const FIELDS = [
   { name: 'night_crimes_per_month', label: 'Night incidents per month', step: 'any' },
@@ -248,6 +249,8 @@ export default function App() {
       </div>}
     </section>
 
+    <WalkingMap />
+    
     <section className="explainer">
       <h2>How the model works</h2>
       <p>Flask standardizes five numbers, matches them to the nearest of three frozen K-means centers, then applies a fixed demonstration rule. V2 also compares input distance to a threshold learned on the training sample. The threshold is <strong>not</strong> a safety confidence percentage.</p>
